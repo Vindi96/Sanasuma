@@ -6,8 +6,6 @@ export type PlanItem = { id: number; section: string; text: string };
 export type Contact = { id: number; name: string; phone: string };
 
 export async function migrate(db: SQLiteDatabase) {
-  // An early test build used this same file with a different table layout.
-  // If those old tables are found, remove them so the tables below can be created.
   const moodColumns = await db.getAllAsync<{ name: string }>('PRAGMA table_info(moods)');
   if (moodColumns.length > 0 && !moodColumns.some(col => col.name === 'emoji')) {
     await db.execAsync('DROP TABLE IF EXISTS moods; DROP TABLE IF EXISTS letters;');

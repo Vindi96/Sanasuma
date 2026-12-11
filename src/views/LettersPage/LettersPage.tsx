@@ -81,7 +81,6 @@ export default function LettersPage() {
         data={letters}
         keyExtractor={l => String(l.id)}
         renderItem={({ item }) => <LetterCard letter={item} onReleased={release} />}
-        // Let released letters float above the cards around them.
         removeClippedSubviews={false}
         style={{ overflow: 'visible' }}
       />

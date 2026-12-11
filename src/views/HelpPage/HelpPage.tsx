@@ -6,7 +6,6 @@ import { useTheme } from '@/theme';
 import { useLanguage } from '@/i18n';
 import type { Contact } from '@/db';
 
-// ⚠️ Confirm these numbers are current before you publish.
 const LINES = [
   {
     emoji: '🧠',
@@ -50,7 +49,6 @@ export default function HelpPage() {
         {t.help.sub}
       </Text>
 
-      {/* The user's own trusted people, from their safety plan */}
       <Text style={[s.text, { fontWeight: '700', marginBottom: 4 }]}>{t.help.myPeople}</Text>
       {people.length === 0 ? (
         <Link href="/safety-plan" style={[s.muted, { marginBottom: 16 }]}>

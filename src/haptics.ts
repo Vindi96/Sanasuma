@@ -1,6 +1,5 @@
 import * as Haptics from 'expo-haptics';
 
-// Haptics can be unavailable (Low Power Mode, web, older phones). Never let that crash the app.
 const safe = (p: Promise<void>) => p.catch(() => {});
 
 export const tap = () => safe(Haptics.selectionAsync());

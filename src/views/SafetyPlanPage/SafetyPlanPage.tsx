@@ -105,7 +105,6 @@ export default function SafetyPlanPage() {
         </View>
       ))}
 
-      {/* Trusted people */}
       <View style={[s.card, { padding: 16, marginVertical: 8 }]}>
         <Text style={[s.text, { fontWeight: '700', fontSize: 17 }]}>{t.safety.people}</Text>
         <Text style={[s.muted, { marginBottom: 8 }]}>{t.safety.peopleHint}</Text>

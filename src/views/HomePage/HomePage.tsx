@@ -31,7 +31,6 @@ export default function HomePage() {
   const db = useSQLiteContext();
   const [lastMood, setLastMood] = useState<Mood | null>(null);
 
-  // Refresh the last check-in each time Home comes back into view.
   useFocusEffect(
     useCallback(() => {
       db.getFirstAsync<Mood>('SELECT * FROM moods ORDER BY id DESC LIMIT 1').then(setLastMood);
@@ -41,7 +40,6 @@ export default function HomePage() {
   const now = new Date();
   const today = now.toLocaleDateString(t.locale, { weekday: 'long', day: 'numeric', month: 'long' });
 
-  // Link asChild needs a single style object, not an array.
   const comfortStyle = StyleSheet.flatten([
     s.btn,
     s.btnComfort,
@@ -56,11 +54,9 @@ export default function HomePage() {
     <ScrollView style={{ backgroundColor: c.bg }} contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
       <LanguageSwitch />
 
-      {/* Greeting */}
       <Text style={[s.title, { fontSize: 26, marginBottom: 2 }]}>{greeting(now.getHours(), t)}</Text>
       <Text style={[s.muted, { marginBottom: 20 }]}>{today}</Text>
 
-      {/* Quote of the day */}
       <View style={[s.card, { borderLeftWidth: 4, borderLeftColor: c.primaryLight, padding: 18, marginBottom: 20 }]}>
         <Text style={[s.muted, { fontSize: 12, fontWeight: '700', letterSpacing: 1, marginBottom: 6 }]}>
           {t.home.reminder}
@@ -68,7 +64,6 @@ export default function HomePage() {
         <Text style={[s.text, { fontSize: 18, lineHeight: 26, fontStyle: 'italic' }]}>“{quoteOfTheDay(t.quotes)}”</Text>
       </View>
 
-      {/* Comfort button */}
       <Link href="/breathe" asChild>
         <Pressable style={comfortStyle}>
           <Text style={[s.btnText, { color: '#3D3553', fontSize: 21 }]}>{t.home.hurting}</Text>
@@ -78,7 +73,6 @@ export default function HomePage() {
         </Pressable>
       </Link>
 
-      {/* Other sections */}
       <Text style={[s.title, { fontSize: 18, marginTop: 28, marginBottom: 6 }]}>{t.home.whatHelps}</Text>
       {LINKS.map(l => (
         <Link key={l.href} href={l.href} asChild>
@@ -100,7 +94,6 @@ export default function HomePage() {
         </Link>
       ))}
 
-      {/* Last check-in */}
       <View style={[s.card, { marginTop: 20, backgroundColor: c.bg, borderStyle: 'dashed' }]}>
         {lastMood ? (
           <Text style={s.text}>

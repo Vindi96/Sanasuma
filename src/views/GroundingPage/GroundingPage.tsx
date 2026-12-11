@@ -29,7 +29,6 @@ export default function GroundingPage() {
       setFound(next);
       return;
     }
-    // Finished this sense: move on to the next one.
     if (stepIndex === STEPS.length - 1) success();
     else light();
     setStepIndex(stepIndex + 1);
@@ -60,7 +59,6 @@ export default function GroundingPage() {
 
   return (
     <View style={[s.screen, { justifyContent: 'space-between' }]}>
-      {/* Progress through the five senses */}
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 10 }}>
         {STEPS.map((st, i) => (
           <View
@@ -84,7 +82,6 @@ export default function GroundingPage() {
         </Text>
         <Text style={[s.muted, { fontSize: 15, textAlign: 'center', lineHeight: 21 }]}>{t.grounding.steps[stepIndex].hint}</Text>
 
-        {/* One circle per thing to notice */}
         <View style={{ flexDirection: 'row', gap: 12, marginTop: 28 }}>
           {Array.from({ length: step.count }, (_, i) => (
             <View
