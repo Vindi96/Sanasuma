@@ -1,8 +1,13 @@
+import { useCallback, useState } from 'react';
 import { Stack } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
+import * as SplashScreen from 'expo-splash-screen';
 import { migrate } from '../db';
 import { LanguageProvider, useLanguage } from '../i18n';
 import { useTheme } from '../theme';
+import AnimatedSplash from '../components/AnimatedSplash';
+
+SplashScreen.preventAutoHideAsync(); // keep the native splash until the animated one is drawn
 
 function AppStack() {
   const { c } = useTheme();
@@ -12,9 +17,8 @@ function AppStack() {
       screenOptions={{
         headerTitleAlign: 'center',
         headerStyle: { backgroundColor: c.bg },
-        headerTintColor: c.primary,
+        headerTintColor: c.text,
         headerShadowVisible: false,
-        contentStyle: { backgroundColor: c.bg },
       }}
     >
       <Stack.Screen name="index" options={{ title: t.titles.home }} />
@@ -29,10 +33,15 @@ function AppStack() {
 }
 
 export default function Layout() {
+  const [showSplash, setShowSplash] = useState(true);
+  // Stable, so the splash animation doesn't restart when the layout re-renders.
+  const hideSplash = useCallback(() => setShowSplash(false), []);
+
   return (
     <SQLiteProvider databaseName="sanasuma.db" onInit={migrate}>
       <LanguageProvider>
         <AppStack />
+        {showSplash && <AnimatedSplash onFinish={hideSplash} />}
       </LanguageProvider>
     </SQLiteProvider>
   );
